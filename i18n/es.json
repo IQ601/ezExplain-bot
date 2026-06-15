@@ -1,0 +1,154 @@
+{
+  "start": {
+    "welcome": "Hola! Listo para aprender algo nuevo?",
+    "first_time": "Bienvenido! Envame cualquier tema y te lo explicare de una forma que de verdad entiendas."
+  },
+  "topic": {
+    "choose_level": "Que tan profundo exploramos sobre «{topic}»?",
+    "too_long": "No uses mas de 200 caracteres, por favor.",
+    "empty": "No te he entendido. Podrias decirme que te gustaria aprender?",
+    "already_explaining": "Ya estoy explicando otro tema. Dejame terminar primero!"
+  },
+  "explanation": {
+    "thinking": "Pensando...",
+    "error": "Algo salio mal mientras pensaba. Quieres intentarlo de nuevo?",
+    "unclear": "No estoy seguro de lo que me preguntas. Podrias decirlo de otra forma?",
+    "rate_limited": "Estas haciendo demasiadas preguntas! Dame un momento para ponerme al dia.",
+    "all_models_down": "Todos mis motores de explicacion estan caidos ahora. Intentalo mas tarde.",
+    "header": "{icon} {topic} — {level}",
+    "core_idea": "La idea principal es: {text}",
+    "takeaway": "Conclusion clave: {text}",
+    "related": "Tambien te puede interesar: {topics}"
+  },
+  "quiz": {
+    "title": "Mini examen",
+    "question": "Pregunta {number}: {text}",
+    "correct": "Correcto! {explanation}",
+    "wrong": "No del todo. La respuesta correcta es: {answer}. {explanation}",
+    "score": "Acertaste {correct}/{total} — {percent}%",
+    "perfect": "Impecable! Realmente dominas el tema.",
+    "no_explanation": "Primero necesito explicarte algo antes de poder hacerte preguntas."
+  },
+  "compare": {
+    "title": "Comparar: {a} vs {b}",
+    "similarities": "Que tienen en comun",
+    "differences": "En que se diferencian",
+    "connection": "Como se relacionan entre si",
+    "input_error": "Envame dos temas para comparar, por ejemplo: «compara Python y JavaScript»."
+  },
+  "library": {
+    "title": "Tu biblioteca",
+    "empty": "Tu biblioteca esta vacia. Guarda aqui las explicaciones que te gusten!",
+    "saved": "Guardado en tu biblioteca!",
+    "removed": "Eliminado de tu biblioteca.",
+    "search_title": "Resultados de busqueda para «{query}»",
+    "no_results": "No se encontro nada en esa busqueda.",
+    "page": "Pagina {current}/{total}"
+  },
+  "bookmark": {
+    "done": "Agregado a tu biblioteca!",
+    "already": "Esto ya esta en tu biblioteca.",
+    "removed": "Eliminado de tu biblioteca."
+  },
+  "history": {
+    "title": "Temas recientes",
+    "empty": "Aun no hay historial. Empieza preguntando algo!"
+  },
+  "feedback": {
+    "prompt": "Que te parecio esta explicacion?",
+    "thanks": "Gracias por tu opinion! Me ayuda a mejorar."
+  },
+  "voice": {
+    "transcribing": "Escuchando...",
+    "transcribed": "Has dicho: «{text}»",
+    "failed": "Lo siento, no pude entenderte. Podrias repetirlo?"
+  },
+  "group": {
+    "welcome": "Bienvenidos al grupo! Envien un tema y todos aprenderemos juntos.",
+    "vote_prompt": "Reacciona con un emoji para votar el nivel de dificultad!"
+  },
+  "review": {
+    "time_to_review": "Hora de repasar! Esto es lo que aprendiste antes:",
+    "done": "Repaso completado. Buen trabajo manteniendote al dia!"
+  },
+  "stats": {
+    "title": "Tus estadisticas",
+    "total_queries": "Explicaciones solicitadas: {count}",
+    "streak": "Racha actual: {days} dias",
+    "bookmarks": "Elementos guardados: {count}",
+    "achievements": "Logros obtenidos: {count}"
+  },
+  "achievements": {
+    "new_unlocked": "Logro desbloqueado: {name}!",
+    "first_explanation": {
+      "name": "Primeros pasos",
+      "desc": "Recibiste tu primera explicacion"
+    },
+    "streak_3": {
+      "name": "Cogiendo ritmo",
+      "desc": "Usaste el bot 3 dias seguidos"
+    },
+    "streak_7": {
+      "name": "Guerrero semanal",
+      "desc": "Usaste el bot 7 dias seguidos"
+    },
+    "streak_30": {
+      "name": "Estudiante dedicado",
+      "desc": "Usaste el bot 30 dias seguidos"
+    },
+    "quiz_perfect": {
+      "name": "Amo del examen",
+      "desc": "Obtuviste puntuacion perfecta en un examen"
+    },
+    "library_10": {
+      "name": "Coleccionista",
+      "desc": "Guardaste 10 explicaciones en tu biblioteca"
+    },
+    "compare_used": {
+      "name": "Comparar y contrastar",
+      "desc": "Usaste la funcion de comparar por primera vez"
+    }
+  },
+  "errors": {
+    "generic": "Vaya, algo salio mal. Intentalo de nuevo.",
+    "not_text": "Por ahora solo puedo trabajar con mensajes de texto y voz.",
+    "unknown_command": "No reconozco ese comando. Envia /help para ver que puedo hacer."
+  },
+  "buttons": {
+    "eli5": "Como si tuviera 5",
+    "eli10": "Como si tuviera 10",
+    "high_school": "Nivel secundaria",
+    "university": "Nivel universitario",
+    "quiz_me": "Examiname",
+    "save": "Guardar",
+    "new_topic": "Nuevo tema",
+    "compare": "Comparar",
+    "library": "Biblioteca",
+    "share": "Compartir",
+    "review": "Repasar",
+    "later": "Despues",
+    "delete": "Eliminar",
+    "back": "Atras",
+    "next": "Siguiente",
+    "prev": "Anterior",
+    "cancel": "Cancelar",
+    "dive_deeper": "Profundizar"
+  },
+  "help": {
+    "title": "Como usarme",
+    "commands": "Solo envame cualquier tema que quieras aprender! Tambien puedes usar /compare para comparar dos temas, /quiz para ponerte a prueba, /library para ver elementos guardados, /stats para ver tu progreso y /language para cambiar de idioma.",
+    "tips": "Consejo: prueba diferentes niveles de dificultad para un mismo tema — te sorprendera cuanto mas puedes aprender!"
+  },
+  "language": {
+    "prompt": "Escoge tu idioma:",
+    "changed": "Idioma cambiado a espanol!",
+    "en": "Ingles",
+    "ru": "Ruso",
+    "uz": "Uzbeco",
+    "es": "Espanol"
+  },
+  "inline": {
+    "title": "Explicame {topic}",
+    "description": "Obtén una explicacion rapida de cualquier tema directamente en tu chat"
+  }
+}

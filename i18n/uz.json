@@ -1,0 +1,154 @@
+{
+  "start": {
+    "welcome": "Salom! Yangi narsa o'rganishga tayyormisiz?",
+    "first_time": "Xush kelibsiz! Istalgan mavzuni yozib yuboring, men uni siz tushunadigan tarzda tushuntirib beraman."
+  },
+  "topic": {
+    "choose_level": "«{topic}» mavzusini qanchalik chuqur o'rganamiz?",
+    "too_long": "Iltimos, 200 ta belgidan oshmang.",
+    "empty": "Tushunmadim — nima haqida o'rganmoqchisiz, ayting.",
+    "already_explaining": "Hozir boshqa mavzuni tushuntiryapman. Avval uni tugatay!"
+  },
+  "explanation": {
+    "thinking": "O'ylayapman...",
+    "error": "O'ylayotganimda nimadir xato ketdi. Qayta urinib ko'rasizmi?",
+    "unclear": "Nima demoqchi ekaningizni to'liq tushunmadim. Boshqacha qilib aytsangiz?",
+    "rate_limited": "Juda ko'p savol berayapsiz! Bir zum nafas olishga ruxsat bering.",
+    "all_models_down": "Tushuntirish vositalarim hozir ishlamayapti. Keyinroq urinib ko'ring.",
+    "header": "{icon} {topic} — {level}",
+    "core_idea": "Asosiy g'oya: {text}",
+    "takeaway": "Eng muhim xulosa: {text}",
+    "related": "Sizga yana bular qiziqarli bo'lishi mumkin: {topics}"
+  },
+  "quiz": {
+    "title": "Tezkor savol-javob",
+    "question": "{number}-savol: {text}",
+    "correct": "To'g'ri! {explanation}",
+    "wrong": "Unchalik emas. To'g'ri javob: {answer}. {explanation}",
+    "score": "{correct}/{total} ta to'g'ri — {percent}%",
+    "perfect": "Mukammal! Bu mavzuni juda yaxshi bilasiz.",
+    "no_explanation": "Avval biror narsani tushuntirib beray, keyin savol beraman."
+  },
+  "compare": {
+    "title": "Taqqoslash: {a} va {b}",
+    "similarities": "Ularda nima o'xshash",
+    "differences": "Nimasi bilan farq qiladi",
+    "connection": "Qanday bog'liqlik bor",
+    "input_error": "Menga ikkita mavzuni taqqoslash uchun yozing, masalan: «Python va JavaScript ni solishtir»."
+  },
+  "library": {
+    "title": "Kutubxonangiz",
+    "empty": "Kutubxonangiz bo'sh. Yoqtirgan tushuntirishlaringizni shu yerda saqlang!",
+    "saved": "Kutubxonaga saqlandi!",
+    "removed": "Kutubxonadan olib tashlandi.",
+    "search_title": "«{query}» bo'yicha qidiruv natijalari",
+    "no_results": "Bu qidiruv bo'yicha hech narsa topilmadi.",
+    "page": "Sahifa {current}/{total}"
+  },
+  "bookmark": {
+    "done": "Kutubxonangizga qo'shildi!",
+    "already": "Bu allaqachon kutubxonangizda bor.",
+    "removed": "Kutubxonangizdan olib tashlandi."
+  },
+  "history": {
+    "title": "Oxirgi mavzular",
+    "empty": "Hozircha tarix yo'q. Biror narsa haqida so'rashni boshlang!"
+  },
+  "feedback": {
+    "prompt": "Bu tushuntirish sizga qanday tuyuldi?",
+    "thanks": "Fikr-mulohazangiz uchun rahmat! Bu meni yaxshilashga yordam beradi."
+  },
+  "voice": {
+    "transcribing": "Tinglayapman...",
+    "transcribed": "Siz aytdingiz: «{text}»",
+    "failed": "Kechirasiz, sizni tushunolmadim. Qaytadan urinib ko'rasizmi?"
+  },
+  "group": {
+    "welcome": "Guruhga xush kelibsiz! Mavzu yuboring va hamma birga o'rganib olsin.",
+    "vote_prompt": "Qiyinchilik darajasiga ovoz berish uchun emoji bilan munosabat bildiring!"
+  },
+  "review": {
+    "time_to_review": "Takrorlash vaqti! Mana siz avval o'rgangan narsalaringiz:",
+    "done": "Takrorlash tugadi. Barakalla, davom eting!"
+  },
+  "stats": {
+    "title": "Statistikangiz",
+    "total_queries": "So'ralgan tushuntirishlar: {count}",
+    "streak": "Joriy seriya: {days} kun",
+    "bookmarks": "Xatcho'plar: {count}",
+    "achievements": "Yutuqlar: {count}"
+  },
+  "achievements": {
+    "new_unlocked": "Yangi yutuq ochildi: {name}!",
+    "first_explanation": {
+      "name": "Birinchi qadam",
+      "desc": "Birinchi tushuntirishingizni oldingiz"
+    },
+    "streak_3": {
+      "name": "Barqarorlik sari",
+      "desc": "Botni 3 kun ketma-ket ishlatdingiz"
+    },
+    "streak_7": {
+      "name": "Hafta jangchisi",
+      "desc": "Botni 7 kun ketma-ket ishlatdingiz"
+    },
+    "streak_30": {
+      "name": "Tirishqoq o'quvchi",
+      "desc": "Botni 30 kun ketma-ket ishlatdingiz"
+    },
+    "quiz_perfect": {
+      "name": "Savol ustasi",
+      "desc": "Savol-javobda barcha to'g'ri javoblarni topdingiz"
+    },
+    "library_10": {
+      "name": "Jamg'armachi",
+      "desc": "Kutubxonangizga 10 ta tushuntirish saqladingiz"
+    },
+    "compare_used": {
+      "name": "Taqqoslash va farqlash",
+      "desc": "Taqqoslash funksiyasidan birinchi marta foydalandingiz"
+    }
+  },
+  "errors": {
+    "generic": "Hm, nimadir xato ketdi. Iltimos, qaytadan urinib ko'ring.",
+    "not_text": "Men hozircha faqat matn va ovozli xabarlar bilan ishlay olaman.",
+    "unknown_command": "Bunday buyruqni bilmayman. Nimaga qodirligimni ko'rish uchun /help yozing."
+  },
+  "buttons": {
+    "eli5": "5 yoshga moslab",
+    "eli10": "10 yoshga moslab",
+    "high_school": "Maktab darajasi",
+    "university": "Universitet darajasi",
+    "quiz_me": "Sinov",
+    "save": "Saqlash",
+    "new_topic": "Yangi mavzu",
+    "compare": "Taqqoslash",
+    "library": "Kutubxona",
+    "share": "Ulashish",
+    "review": "Takrorlash",
+    "later": "Keyin",
+    "delete": "O'chirish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "prev": "Old.",
+    "cancel": "Bekor qilish",
+    "dive_deeper": "Chuqurroq o'rganish"
+  },
+  "help": {
+    "title": "Qanday foydalaniladi",
+    "commands": "Menga o'rganmoqchi bo'lgan mavzuingizni yozib yuboring! Shuningdek, /compare orqali ikki mavzuni solishtirishingiz, /quiz orqali bilimingizni tekshirishingiz, /library orqali saqlanganlarni ko'rishingiz, /stats orqali statistikangizni va /language orqali tilni o'zgartirishingiz mumkin.",
+    "tips": "Maslahat: bir mavzuni turli qiyinchilik darajalarida sinab ko'ring — yana qancha yangi narsa o'rganishingiz mumkinligiga hayron qolasiz!"
+  },
+  "language": {
+    "prompt": "Tilni tanlang:",
+    "changed": "Til o'zbek tiliga o'zgartirildi!",
+    "en": "Ingliz tili",
+    "ru": "Rus tili",
+    "uz": "O'zbek tili",
+    "es": "Ispan tili"
+  },
+  "inline": {
+    "title": "Menga {topic} ni tushuntir",
+    "description": "Har qanday mavzu haqida qisqacha tushuntirishni shu yerda oling"
+  }
+}

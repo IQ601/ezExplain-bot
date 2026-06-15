@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"from telegram.constants import ParseMode; print\\(hasattr\\(ParseMode, 'MARKDOWN_V2'\\)\\)\")",
+      "Bash(python -c \"from telegram.constants import ParseMode; print\\(ParseMode.MARKDOWN_V2.value\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(TELEGRAM_TOKEN=test:token GROQ_API_KEY=gsk_test python -m pytest tests/ -v --tb=short)",
+      "Bash(nohup python bot.py)",
+      "Bash(echo \"Bot PID: $!\")"
+    ]
+  }
+}

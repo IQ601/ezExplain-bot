@@ -1,0 +1,154 @@
+{
+  "start": {
+    "welcome": "Hey there! Ready to learn something new?",
+    "first_time": "Welcome! Send me any topic and I'll explain it in a way you'll actually understand."
+  },
+  "topic": {
+    "choose_level": "How deep should I go on \"{topic}\"?",
+    "too_long": "Keep it under 200 characters, please.",
+    "empty": "I didn't catch that — could you tell me what you'd like to learn about?",
+    "already_explaining": "I'm already working on an explanation. Let me finish that first!"
+  },
+  "explanation": {
+    "thinking": "Thinking...",
+    "error": "Something went wrong while I was thinking. Want to try again?",
+    "unclear": "I'm not quite sure what you're asking. Could you rephrase it?",
+    "rate_limited": "You're asking a lot of questions! Give me a moment to catch up.",
+    "all_models_down": "All my explanation engines are down right now. Please try again later.",
+    "header": "{icon} {topic} — {level}",
+    "core_idea": "The core idea is: {text}",
+    "takeaway": "Key takeaway: {text}",
+    "related": "You might also want to explore: {topics}"
+  },
+  "quiz": {
+    "title": "Quick quiz",
+    "question": "Question {number}: {text}",
+    "correct": "That's right! {explanation}",
+    "wrong": "Not quite. The correct answer is: {answer}. {explanation}",
+    "score": "You got {correct}/{total} — {percent}%",
+    "perfect": "Flawless! You really know your stuff.",
+    "no_explanation": "I need to explain something to you first before I can quiz you on it."
+  },
+  "compare": {
+    "title": "Compare: {a} vs {b}",
+    "similarities": "What they have in common",
+    "differences": "How they're different",
+    "connection": "How they relate to each other",
+    "input_error": "Send me two topics to compare, like 'compare Python and JavaScript'."
+  },
+  "library": {
+    "title": "Your library",
+    "empty": "Your library is empty. Save explanations you love here!",
+    "saved": "Saved to your library!",
+    "removed": "Removed from your library.",
+    "search_title": "Search results for \"{query}\"",
+    "no_results": "Nothing came up for that search.",
+    "page": "Page {current}/{total}"
+  },
+  "bookmark": {
+    "done": "Added to your library!",
+    "already": "This is already in your library.",
+    "removed": "Removed from your library."
+  },
+  "history": {
+    "title": "Recent topics",
+    "empty": "No history yet. Start by asking about something!"
+  },
+  "feedback": {
+    "prompt": "How was this explanation?",
+    "thanks": "Thanks for the feedback! It helps me improve."
+  },
+  "voice": {
+    "transcribing": "Listening...",
+    "transcribed": "You said: \"{text}\"",
+    "failed": "Sorry, I couldn't understand that. Could you try again?"
+  },
+  "group": {
+    "welcome": "Welcome to the group! Send a topic and everyone can learn together.",
+    "vote_prompt": "React with an emoji to vote on the difficulty level!"
+  },
+  "review": {
+    "time_to_review": "Time to review! Here's what you learned earlier:",
+    "done": "Review complete. Great job keeping up!"
+  },
+  "stats": {
+    "title": "Your stats",
+    "total_queries": "Explanations requested: {count}",
+    "streak": "Current streak: {days} days",
+    "bookmarks": "Bookmarked items: {count}",
+    "achievements": "Achievements earned: {count}"
+  },
+  "achievements": {
+    "new_unlocked": "Achievement unlocked: {name}!",
+    "first_explanation": {
+      "name": "First Steps",
+      "desc": "Got your first explanation"
+    },
+    "streak_3": {
+      "name": "Getting Consistent",
+      "desc": "Used the bot 3 days in a row"
+    },
+    "streak_7": {
+      "name": "Week Warrior",
+      "desc": "Used the bot 7 days in a row"
+    },
+    "streak_30": {
+      "name": "Dedicated Student",
+      "desc": "Used the bot for 30 days straight"
+    },
+    "quiz_perfect": {
+      "name": "Quiz Master",
+      "desc": "Got a perfect score on a quiz"
+    },
+    "library_10": {
+      "name": "Collector",
+      "desc": "Saved 10 explanations to your library"
+    },
+    "compare_used": {
+      "name": "Compare & Contrast",
+      "desc": "Used the compare feature for the first time"
+    }
+  },
+  "errors": {
+    "generic": "Hmm, something went wrong. Please try again.",
+    "not_text": "I can only work with text and voice messages right now.",
+    "unknown_command": "I don't recognize that command. Send /help to see what I can do."
+  },
+  "buttons": {
+    "eli5": "Explain like I'm 5",
+    "eli10": "Explain like I'm 10",
+    "high_school": "High school level",
+    "university": "University level",
+    "quiz_me": "Quiz me",
+    "save": "Save",
+    "new_topic": "New topic",
+    "compare": "Compare",
+    "library": "Library",
+    "share": "Share",
+    "review": "Review",
+    "later": "Later",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "prev": "Previous",
+    "cancel": "Cancel",
+    "dive_deeper": "Dive deeper"
+  },
+  "help": {
+    "title": "How to use me",
+    "commands": "Just send me any topic you want to learn about! You can also use /compare to compare two topics, /quiz to test yourself, /library to see saved items, /stats to see your progress, and /language to switch languages.",
+    "tips": "Tip: Try different difficulty levels for the same topic — you'll be surprised how much more you can learn!"
+  },
+  "language": {
+    "prompt": "Choose your language:",
+    "changed": "Language set to English!",
+    "en": "English",
+    "ru": "Russian",
+    "uz": "Uzbek",
+    "es": "Spanish"
+  },
+  "inline": {
+    "title": "Explain {topic} to me",
+    "description": "Get a quick explanation of any topic right in your chat"
+  }
+}

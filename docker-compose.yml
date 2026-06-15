@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+
+  # Redis is OPTIONAL — the bot works perfectly without it
+  # (caching just degrades gracefully). Uncomment to enable:
+  # redis:
+  #   image: redis:7-alpine
+  #   ports: ["6379:6379"]
+  #   volumes: [redis_data:/data]
+  #   restart: unless-stopped
+  # volumes: {redis_data:}
