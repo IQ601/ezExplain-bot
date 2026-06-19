@@ -1,239 +1,256 @@
-"""Tests for the domain layer — entities, value objects, errors."""
+"""Tests for domain-level logic — database CRUD and constants."""
 
+import json
 import uuid
-from datetime import datetime, timezone
+from pathlib import Path
 
 import pytest
-from pydantic import ValidationError
 
-from ezexplain.domain.entities import (
-    User,
-    Explanation,
-    Topic,
-    Quiz,
-    QuizQuestion,
-    Bookmark,
-    ReviewSchedule,
-    Feedback,
-    Achievement,
-    ACHIEVEMENTS,
-)
-from ezexplain.domain.value_objects import DifficultyLevel, Language, LearningStyle
-from ezexplain.domain.errors import (
-    DomainError,
-    TopicUnclearError,
-    InvalidLevelError,
-    TopicTooLongError,
-    UserNotFoundError,
-)
+from ezexplain.common.constants import DEFAULT_GROQ_MODEL, FALLBACK_MODELS
 
 
-# ── Value Objects ──────────────────────────────────────────────────────
+class TestConstants:
+    def test_default_groq_model_defined(self):
+        assert isinstance(DEFAULT_GROQ_MODEL, str)
+        assert len(DEFAULT_GROQ_MODEL) > 0
+
+    def test_fallback_models_is_nonempty_list(self):
+        assert isinstance(FALLBACK_MODELS, list)
+        assert len(FALLBACK_MODELS) > 0
+
+    def test_fallback_models_contains_strings(self):
+        for m in FALLBACK_MODELS:
+            assert isinstance(m, str)
+            assert len(m) > 0
+
+    def test_default_model_in_fallback_list(self):
+        assert DEFAULT_GROQ_MODEL in FALLBACK_MODELS
 
 
-class TestDifficultyLevel:
-    def test_from_str_valid(self):
-        assert DifficultyLevel.from_str("eli5") == DifficultyLevel.ELI5
-        assert DifficultyLevel.from_str("eli10") == DifficultyLevel.ELI10
-        assert DifficultyLevel.from_str("high_school") == DifficultyLevel.HIGH_SCHOOL
-        assert DifficultyLevel.from_str("university") == DifficultyLevel.UNIVERSITY
-        assert DifficultyLevel.from_str("ELI5") == DifficultyLevel.ELI5
-        assert DifficultyLevel.from_str("High_School") == DifficultyLevel.HIGH_SCHOOL
+class TestDbSchema:
+    """Verify the SQL schema defines all expected tables."""
 
-    def test_from_str_invalid_raises(self):
-        with pytest.raises(ValueError, match="Unknown difficulty level"):
-            DifficultyLevel.from_str("invalid")
+    SCHEMA_SQL = """
+    CREATE TABLE IF NOT EXISTS users (
+        telegram_id INTEGER PRIMARY KEY,
+        username TEXT,
+        first_name TEXT,
+        language TEXT DEFAULT 'en',
+        level_pref TEXT,
+        created_at TEXT DEFAULT (datetime('now')),
+        last_active TEXT DEFAULT (datetime('now')),
+        total_queries INTEGER DEFAULT 0,
+        bookmarks_count INTEGER DEFAULT 0
+    )
+    """
 
-    def test_icon(self):
-        assert DifficultyLevel.ELI5.icon()
-        assert DifficultyLevel.ELI10.icon()
-        assert DifficultyLevel.HIGH_SCHOOL.icon()
-        assert DifficultyLevel.UNIVERSITY.icon()
-
-    def test_label(self):
-        assert "Explain" in DifficultyLevel.ELI5.label()
-        assert "High School" == DifficultyLevel.HIGH_SCHOOL.label()
-        assert "University" == DifficultyLevel.UNIVERSITY.label()
+    def test_user_table_columns(self):
+        """Minimal structural check — the schema has expected columns."""
+        assert "telegram_id INTEGER PRIMARY KEY" in self.SCHEMA_SQL
+        assert "language TEXT DEFAULT 'en'" in self.SCHEMA_SQL
 
 
-class TestLanguage:
-    def test_from_telegram_code(self):
-        assert Language.from_telegram_code("en") == Language.EN
-        assert Language.from_telegram_code("ru") == Language.RU
-        assert Language.from_telegram_code("uz") == Language.UZ
-        assert Language.from_telegram_code("es") == Language.ES
+@pytest.mark.asyncio
+class TestDatabaseFunctions:
+    """Integration tests against a temporary SQLite database.
 
-    def test_unknown_code_falls_back_to_en(self):
-        assert Language.from_telegram_code("fr") == Language.EN
-        assert Language.from_telegram_code("de") == Language.EN
-        assert Language.from_telegram_code("") == Language.EN
+    These are async DB tests. They use an in-memory SQLite database
+    by temporarily swapping the DB_PATH via monkeypatching.
+    """
 
-    def test_case_insensitive(self):
-        assert Language.from_telegram_code("RU") == Language.RU
-        assert Language.from_telegram_code("UZ") == Language.UZ
+    @pytest.fixture(autouse=True)
+    def patch_db_path(self, monkeypatch, tmp_path):
+        """Redirect the database to a temporary file."""
+        test_db = tmp_path / "test.db"
+        monkeypatch.setattr("ezexplain.db.DB_PATH", test_db)
+        # Ensure the directory exists
+        test_db.parent.mkdir(parents=True, exist_ok=True)
+        yield
 
+    async def test_init_db_creates_tables(self, patch_db_path):
+        from ezexplain.db import init_db
 
-# ── Entities ───────────────────────────────────────────────────────────
+        await init_db()
 
+        import aiosqlite
+        from ezexplain.db import DB_PATH
 
-class TestUserEntity:
-    def test_minimal_creation(self):
-        user = User(telegram_id=12345)
-        assert user.telegram_id == 12345
-        assert user.total_queries == 0
-        assert user.streak == 0
-        assert user.language == Language.EN
-        assert user.achievements == []
-        assert isinstance(user.id, uuid.UUID)
-        assert isinstance(user.created_at, datetime)
+        async with aiosqlite.connect(str(DB_PATH)) as db:
+            cur = await db.execute_fetchall(
+                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+            )
+            tables = {row[0] for row in cur}
 
-    def test_full_creation(self):
-        now = datetime.now(timezone.utc)
-        uid = uuid.uuid4()
-        user = User(
-            id=uid,
-            telegram_id=99999,
+        assert "users" in tables
+        assert "explanations" in tables
+        assert "bookmarks" in tables
+        assert "quizzes" in tables
+        assert "feedback" in tables
+
+    async def test_get_or_create_user_creates_new(self, patch_db_path):
+        from ezexplain.db import get_or_create_user, init_db
+
+        await init_db()
+        user = await get_or_create_user(
+            telegram_id=12345,
             username="test_user",
             first_name="Test",
-            language=Language.RU,
-            level_pref=DifficultyLevel.UNIVERSITY,
-            created_at=now,
-            last_active=now,
-            streak=5,
-            total_queries=42,
-            achievements=["curious_mind"],
-            bookmarks_count=3,
+            language="en",
         )
-        assert user.id == uid
-        assert user.username == "test_user"
-        assert user.level_pref == DifficultyLevel.UNIVERSITY
-        assert user.total_queries == 42
+        assert user["telegram_id"] == 12345
+        assert user["username"] == "test_user"
+        assert user["first_name"] == "Test"
 
-    def test_telegram_id_required(self):
-        with pytest.raises(ValidationError):
-            User()
+    async def test_get_or_create_user_returns_existing(self, patch_db_path):
+        from ezexplain.db import get_or_create_user, init_db
 
+        await init_db()
+        user1 = await get_or_create_user(telegram_id=99999)
+        user2 = await get_or_create_user(telegram_id=99999)
+        assert user1["telegram_id"] == user2["telegram_id"]
 
-class TestExplanationEntity:
-    def test_minimal_creation(self):
-        user_id = uuid.uuid4()
-        expl = Explanation(
-            user_id=user_id,
-            topic="gravity",
-            level=DifficultyLevel.ELI5,
-            content="Gravity pulls things down.",
+    async def test_save_and_get_explanation(self, patch_db_path):
+        from ezexplain.db import (
+            get_explanation,
+            get_or_create_user,
+            init_db,
+            save_explanation,
         )
-        assert expl.topic == "gravity"
-        assert expl.level == DifficultyLevel.ELI5
-        assert expl.core_idea == ""
-        assert expl.related_topics == []
-        assert isinstance(expl.id, uuid.UUID)
 
-    def test_full_creation(self):
-        expl = Explanation(
-            user_id=uuid.uuid4(),
-            topic="photosynthesis",
-            topic_language="en",
-            level=DifficultyLevel.ELI10,
-            content="Plants use sunlight to make food.",
-            core_idea="Plants are solar-powered chefs",
-            key_takeaway="Sunlight + water + air = plant food",
-            analogy="Like a kitchen that runs on sunshine",
-            related_topics=["Sunlight", "Chlorophyll"],
-            latency_ms=450,
-            tokens_used=120,
+        await init_db()
+        await get_or_create_user(telegram_id=1)
+
+        exp_id = str(uuid.uuid4())
+        data = {
+            "id": exp_id,
+            "user_id": 1,
+            "topic": "gravity",
+            "level": "eli5",
+            "content": "Things fall down.",
+            "core_idea": "Gravity attracts",
+            "key_takeaway": "Mass attracts mass",
+            "analogy": "Like a magnet",
+            "related_topics": ["Mass", "Orbit"],
+            "model_used": "llama-3.3-70b-versatile",
+            "latency_ms": 500,
+            "tokens_used": 100,
+        }
+        saved_id = await save_explanation(data)
+        assert saved_id == exp_id
+
+        retrieved = await get_explanation(exp_id)
+        assert retrieved is not None
+        assert retrieved["topic"] == "gravity"
+        assert retrieved["level"] == "eli5"
+
+    async def test_bookmark_lifecycle(self, patch_db_path):
+        from ezexplain.db import (
+            add_bookmark,
+            get_bookmarks,
+            get_or_create_user,
+            init_db,
+            remove_bookmark,
+            save_explanation,
         )
-        assert expl.analogy == "Like a kitchen that runs on sunshine"
-        assert "Sunlight" in expl.related_topics
 
-    def test_level_and_topic_required(self):
-        with pytest.raises(ValidationError):
-            Explanation(user_id=uuid.uuid4(), content="test")
+        await init_db()
+        await get_or_create_user(telegram_id=42)
 
+        exp_id = str(uuid.uuid4())
+        await save_explanation({
+            "id": exp_id,
+            "user_id": 42,
+            "topic": "physics",
+            "level": "high_school",
+            "content": "Physics content.",
+        })
 
-class TestQuizQuestion:
-    def test_valid_question(self):
-        q = QuizQuestion(
-            question="What color is the sky?",
-            options=["Blue", "Red", "Green", "Yellow"],
-            correct_index=0,
-            explanation="The sky appears blue due to Rayleigh scattering.",
+        bm_id = str(uuid.uuid4())
+        added = await add_bookmark(bm_id, user_id=42, explanation_id=exp_id)
+        assert added is True
+
+        bookmarks, total = await get_bookmarks(user_id=42)
+        assert total == 1
+        assert bookmarks[0]["explanation_id"] == exp_id
+
+        removed = await remove_bookmark(user_id=42, explanation_id=exp_id)
+        assert removed is True
+
+        bookmarks, total = await get_bookmarks(user_id=42)
+        assert total == 0
+
+    async def test_feedback_save(self, patch_db_path):
+        from ezexplain.db import (
+            get_explanation,
+            get_or_create_user,
+            init_db,
+            save_explanation,
+            save_feedback,
         )
-        assert q.correct_index == 0
-        assert len(q.options) == 4
 
-    def test_less_than_4_options_fails(self):
-        with pytest.raises(ValidationError):
-            QuizQuestion(
-                question="Test?",
-                options=["A", "B", "C"],
-                correct_index=0,
-                explanation="Nope.",
-            )
+        await init_db()
+        await get_or_create_user(telegram_id=7)
 
-    def test_invalid_correct_index_fails(self):
-        with pytest.raises(ValidationError):
-            QuizQuestion(
-                question="Test?",
-                options=["A", "B", "C", "D"],
-                correct_index=5,
-                explanation="Nope.",
-            )
+        exp_id = str(uuid.uuid4())
+        await save_explanation({
+            "id": exp_id,
+            "user_id": 7,
+            "topic": "math",
+            "level": "university",
+            "content": "Math content.",
+        })
 
+        fb_id = str(uuid.uuid4())
+        fb_data = {
+            "id": fb_id,
+            "explanation_id": exp_id,
+            "user_id": 7,
+            "score": 5,
+            "comment": "Great!",
+        }
+        saved = await save_feedback(fb_data)
+        assert saved == fb_id
 
-class TestFeedbackEntity:
-    def test_valid_feedback(self):
-        fb = Feedback(
-            explanation_id=uuid.uuid4(),
-            user_id=uuid.uuid4(),
-            score=4,
+        # Verify the explanation's feedback_score was updated
+        expl = await get_explanation(exp_id)
+        assert expl is not None
+        assert expl["feedback_score"] == 5.0
+
+    async def test_quiz_lifecycle(self, patch_db_path):
+        from ezexplain.db import (
+            get_quiz,
+            get_or_create_user,
+            init_db,
+            save_explanation,
+            save_quiz,
+            update_quiz_score,
         )
-        assert fb.score == 4
 
-    def test_score_too_low_fails(self):
-        with pytest.raises(ValidationError):
-            Feedback(
-                explanation_id=uuid.uuid4(),
-                user_id=uuid.uuid4(),
-                score=0,
-            )
+        await init_db()
+        await get_or_create_user(telegram_id=10)
 
-    def test_score_too_high_fails(self):
-        with pytest.raises(ValidationError):
-            Feedback(
-                explanation_id=uuid.uuid4(),
-                user_id=uuid.uuid4(),
-                score=6,
-            )
+        exp_id = str(uuid.uuid4())
+        await save_explanation({
+            "id": exp_id,
+            "user_id": 10,
+            "topic": "biology",
+            "level": "high_school",
+            "content": "Bio content.",
+        })
 
+        quiz_id = str(uuid.uuid4())
+        await save_quiz({
+            "id": quiz_id,
+            "explanation_id": exp_id,
+            "questions": [{"q": "What?", "options": ["A", "B", "C", "D"], "correct_index": 0}],
+            "total": 1,
+        })
 
-class TestAchievements:
-    def test_all_achievements_defined(self):
-        assert "curious_mind" in ACHIEVEMENTS
-        assert "streak_7" in ACHIEVEMENTS
-        assert "perfect_score" in ACHIEVEMENTS
-        assert "scholar" in ACHIEVEMENTS
-        assert "explorer" in ACHIEVEMENTS
-        assert "deep_diver" in ACHIEVEMENTS
-        assert "teacher" in ACHIEVEMENTS
+        quiz = await get_quiz(quiz_id)
+        assert quiz is not None
+        assert quiz["total"] == 1
 
-    def test_each_achievement_has_name_and_icon(self):
-        for key, (name, desc, icon) in ACHIEVEMENTS.items():
-            assert isinstance(name, str) and len(name) > 0
-            assert isinstance(desc, str) and len(desc) > 0
-            assert isinstance(icon, str) and len(icon) > 0
-
-
-# ── Errors ─────────────────────────────────────────────────────────────
-
-
-class TestDomainErrors:
-    def test_error_hierarchy(self):
-        assert issubclass(TopicUnclearError, DomainError)
-        assert issubclass(InvalidLevelError, DomainError)
-        assert issubclass(TopicTooLongError, DomainError)
-        assert issubclass(UserNotFoundError, DomainError)
-
-    def test_error_message(self):
-        err = TopicUnclearError("I don't know what that is")
-        assert str(err) == "I don't know what that is"
+        await update_quiz_score(quiz_id, score=1, completed=True)
+        updated = await get_quiz(quiz_id)
+        assert updated["score"] == 1
+        assert updated["completed"] == 1

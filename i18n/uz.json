@@ -18,7 +18,8 @@
     "header": "{icon} {topic} — {level}",
     "core_idea": "Asosiy g'oya: {text}",
     "takeaway": "Eng muhim xulosa: {text}",
-    "related": "Sizga yana bular qiziqarli bo'lishi mumkin: {topics}"
+    "related": "Sizga yana bular qiziqarli bo'lishi mumkin: {topics}",
+    "analogy": "O'xshatish: {text}"
   },
   "quiz": {
     "title": "Tezkor savol-javob",

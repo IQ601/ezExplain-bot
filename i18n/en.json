@@ -18,7 +18,8 @@
     "header": "{icon} {topic} — {level}",
     "core_idea": "The core idea is: {text}",
     "takeaway": "Key takeaway: {text}",
-    "related": "You might also want to explore: {topics}"
+    "related": "You might also want to explore: {topics}",
+    "analogy": "Analogy: {text}"
   },
   "quiz": {
     "title": "Quick quiz",

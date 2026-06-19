@@ -42,3 +42,10 @@ coverage.xml
 
 # Docker
 .docker/
+
+# Claude Code — local config, conversation transcripts, agent output
+.claude/
+
+# Python installer artifacts
+python-3.*.exe
+.python314/

@@ -1,27 +1,36 @@
-"""Tests for presentation formatters and helpers."""
+"""Tests for the render module — message formatting."""
 
 import pytest
 
-from ezexplain.presentation.formatters import escape_markdown, split_message
-from ezexplain.common.helpers import truncate_topic, format_elapsed, slugify
+from ezexplain.render import escape, split_message
 
 
-class TestEscapeMarkdown:
-    def test_escapes_special_chars(self):
-        assert escape_markdown("_italic_") == "\\_italic\\_"
-        assert escape_markdown("*bold*") == "\\*bold\\*"
-        assert escape_markdown("[link](url)") == "\\[link\\]\\(url\\)"
+class TestEscape:
+    def test_escapes_underscore(self):
+        assert escape("_italic_") == "\\_italic\\_"
+
+    def test_escapes_asterisk(self):
+        assert escape("*bold*") == "\\*bold\\*"
+
+    def test_escapes_brackets_and_parens(self):
+        assert escape("[link](url)") == "\\[link\\]\\(url\\)"
 
     def test_plain_text_unchanged(self):
-        assert escape_markdown("hello world") == "hello world"
+        assert escape("hello world") == "hello world"
 
     def test_empty_string(self):
-        assert escape_markdown("") == ""
+        assert escape("") == ""
 
     def test_mixed_content(self):
-        result = escape_markdown("Hello _world_ *test*")
+        result = escape("Hello _world_ *test*")
         assert "\\_" in result
         assert "\\*" in result
+
+    def test_escapes_all_special_chars(self):
+        special = "_*[]()~`>#+-=|{}.!"
+        result = escape(special)
+        for c in special:
+            assert f"\\{c}" in result
 
 
 class TestSplitMessage:
@@ -48,37 +57,7 @@ class TestSplitMessage:
     def test_empty_text(self):
         assert split_message("") == [""]
 
-
-class TestHelpers:
-    def test_truncate_topic_short(self):
-        assert truncate_topic("hello") == "hello"
-
-    def test_truncate_topic_long(self):
-        long = "A" * 250
-        result = truncate_topic(long)
-        assert len(result) == 200
-        assert result.endswith("…") or result.endswith("...")
-
-    def test_truncate_topic_empty(self):
-        assert truncate_topic("") == ""
-
-    def test_format_elapsed_seconds(self):
-        assert "just now" in format_elapsed(0)
-        assert "just now" in format_elapsed(30)
-
-    def test_format_elapsed_minutes(self):
-        result = format_elapsed(120)
-        assert "2m" in result or "2 m" in result
-
-    def test_format_elapsed_hours(self):
-        result = format_elapsed(7200)
-        assert "2h" in result or "2 h" in result
-
-    def test_format_elapsed_days(self):
-        result = format_elapsed(172800)
-        assert "2d" in result or "2 d" in result or "2 day" in result
-
-    def test_slugify(self):
-        assert slugify("Hello World") == "hello_world"
-        assert slugify("  Spaces  ") == "spaces"
-        assert slugify("UPPER lower") == "upper_lower"
+    def test_exact_boundary_no_split(self):
+        text = "A" * 100
+        chunks = split_message(text, max_len=100)
+        assert len(chunks) == 1

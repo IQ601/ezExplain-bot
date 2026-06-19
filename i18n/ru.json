@@ -18,7 +18,8 @@
     "header": "{icon} {topic} — {level}",
     "core_idea": "Суть в том, что: {text}",
     "takeaway": "Главный вывод: {text}",
-    "related": "Тебе может быть интересно ещё: {topics}"
+    "related": "Тебе может быть интересно ещё: {topics}",
+    "analogy": "Аналогия: {text}"
   },
   "quiz": {
     "title": "Быстрый опрос",

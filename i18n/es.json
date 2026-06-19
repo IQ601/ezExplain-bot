@@ -18,7 +18,8 @@
     "header": "{icon} {topic} — {level}",
     "core_idea": "La idea principal es: {text}",
     "takeaway": "Conclusion clave: {text}",
-    "related": "Tambien te puede interesar: {topics}"
+    "related": "Tambien te puede interesar: {topics}",
+    "analogy": "Analogía: {text}"
   },
   "quiz": {
     "title": "Mini examen",
